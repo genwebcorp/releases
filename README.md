@@ -9,10 +9,10 @@ monorepo checkout.
 curl -fsSL https://raw.githubusercontent.com/genwebcorp/releases/main/genweb | sh
 ```
 
-That installs `genweb` and Inbox. Then run:
+That installs `genweb` and MyGenWeb. Then run:
 
 ```sh
-genweb inbox
+genweb mgw tui
 ```
 
 To install only `genweb`, run the installer with `sh -s -- --manager-only`. Naming an
@@ -20,7 +20,7 @@ app that is not installed, as in `genweb cogent`, installs it first.
 
 | Command | App | What it is |
 | --- | --- | --- |
-| `inbox` | `genweb-inbox` | Local TUI inbox with natural-language search over Gmail and Takeout archives |
+| `mgw` | `mgw` | MyGenWeb: local search with natural language over Gmail, Slack, and Takeout archives |
 | `cogent` | `cogentkit-cli` | Headless inspection and layered mutation for Cogent authoring packages |
 
 Everything lands under `~/.genweb`, with each command in `~/.genweb/bin`, which is
@@ -30,13 +30,13 @@ the printed absolute path.
 ## Using `genweb`
 
 ```sh
-genweb login                 # opens a browser only when it has to
-genweb install inbox         # newest published version
-genweb install inbox@1.2.3   # an exact version
-genweb update inbox          # says so when already current
-genweb list                  # what is installed on this machine
-genweb inbox --help          # run an app; its arguments are its own
-genweb logout                # revoke this machine's session
+genweb login                   # opens a browser only when it has to
+genweb install mgw             # newest published version
+genweb install mgw@1.2.3       # an exact version
+genweb update mgw              # says so when already current
+genweb list                    # what is installed on this machine
+genweb mgw --help              # run an app; its arguments are its own
+genweb logout                  # revoke this machine's session
 ```
 
 ## Requirements
@@ -68,18 +68,18 @@ curl -fsSL https://raw.githubusercontent.com/genwebcorp/releases/main/inbox | sh
 
 ## Upgrading and rolling back
 
-`genweb update inbox` takes the newest published version. Installing leaves the
+`genweb update mgw` takes the newest published version. Installing leaves the
 previous release on disk, so a bad one is a symlink flip away from fixed:
 
 ```sh
-ls  ~/.genweb/apps/genweb-inbox            # release ids, newest last
-ln -sfn <previous-release-id> ~/.genweb/apps/genweb-inbox/current
+ls  ~/.genweb/apps/mgw            # release ids, newest last
+ln -sfn <previous-release-id> ~/.genweb/apps/mgw/current
 ```
 
 To go back to a specific published version instead, name it:
 
 ```sh
-genweb install inbox@1.2.3
+genweb install mgw@1.2.3
 ```
 
 An app that runs a background daemon keeps using its old copy until the daemon is
